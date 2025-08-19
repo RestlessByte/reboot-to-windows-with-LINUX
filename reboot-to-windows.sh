@@ -12,7 +12,7 @@ if [[ -z "${BOOTNUM:-}" ]]; then
 fi
 
 echo "➡ One-time load in Windows: Boot${BOOTNUM}"
-sudo efibootmgr -n "${BOOTNUM}"
+pm2 stop all  && sudo efibootmgr -n "${BOOTNUM}"
 
 # Instant load
 systemctl reboot
